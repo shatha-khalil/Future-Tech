@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #070913;
+    --bg-card: #0d1127;
+    --neon-blue: #00d2ff;
+    --neon-purple: #9d4edd;
+    --text-white: #ffffff;
+    --text-gray: #a4a9c6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top left, #1a163a 0%, #070913 60%);
+}
+
+/* النافبار الموحد */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(7, 9, 19, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+    font-size: 2rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.brand-title { font-weight: 700; font-size: 1.1rem; }
+.brand-sub { font-size: 0.8rem; color: var(--text-gray); }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { color: var(--text-gray); text-decoration: none; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+.nav-icons { display: flex; align-items: center; gap: 20px; font-size: 1.2rem; cursor: pointer; }
+.profile-pic { width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple)); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.menu-toggle { display: none; }
+
+/* حاوية المحتوى الموحدة */
+.support-container {
+    padding: 140px 8% 60px 8%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.support-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(to left, #ffffff, var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle {
+    color: var(--text-gray);
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* تصميم هيكل الأسئلة والأكورديون */
+.faq-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.faq-item {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: border-color 0.3s;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.faq-question:hover {
+    color: var(--neon-blue);
+}
+
+.arrow-icon {
+    font-size: 1rem;
+    color: var(--text-gray);
+    transition: transform 0.3s ease;
+}
+
+/* الـ CSS السحري لفتح وإغلاق الإجابة بسلاسة */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+    background: #090c18;
+    padding: 0 20px;
+}
+
+.faq-answer p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding-bottom: 20px;
+}
+
+/* الحالات المفعلة عند الضغط بالجافا سكريبت */
+.faq-item.active {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.15);
+}
+
+.faq-item.active .arrow-icon {
+    transform: rotate(180deg);
+    color: var(--neon-blue);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 300px; /* يعطي مساحة مرنة تظهر النصوص بسلاسة */
+    transition: max-height 0.3s cubic-bezier(0.95, 0.05, 0.795, 0.035);
+}
+
+/* بطاقة التواصل السريع الفخمة */
+.contact-card {
+    background: linear-gradient(145deg, #121634, #080a14);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(157, 78, 221, 0.2);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.contact-glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--neon-purple);
+    filter: blur(60px);
+    opacity: 0.2;
+    top: -50px; left: -50px;
+}
+
+.support-icon {
+    font-size: 3rem;
+    color: var(--neon-purple);
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px var(--neon-purple));
+}
+
+.contact-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.contact-card p { color: var(--text-gray); margin-bottom: 25px; }
+
+.contact-btn {
+    padding: 12px 35px;
+    background: transparent;
+    border: 2px solid var(--neon-purple);
+    color: white;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: var(--neon-purple);
+    box-shadow: 0 0 20px var(--neon-purple);
+    transform: scale(1.05);
+}
+
+/* التجاوب مع الجوال */
+@media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 80px; right: 0; width: 100%; background: var(--bg-card); padding: 20px; }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+    .page-title { font-size: 2rem; }
+    .faq-question { font-size: 1rem; }
+}

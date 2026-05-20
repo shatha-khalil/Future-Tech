@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #070913;
+    --bg-card: #0d1127;
+    --neon-blue: #00d2ff;
+    --neon-purple: #9d4edd;
+    --text-white: #ffffff;
+    --text-gray: #a4a9c6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top right, #14112e 0%, #070913 60%);
+}
+
+/* النافبار */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(7, 9, 19, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+    font-size: 2rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.brand-title { font-weight: 700; font-size: 1.1rem; }
+.brand-sub { font-size: 0.8rem; color: var(--text-gray); }
+
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { color: var(--text-gray); text-decoration: none; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+.nav-icons { display: flex; align-items: center; gap: 20px; font-size: 1.2rem; cursor: pointer; }
+.cart-badge { background: var(--neon-purple); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; }
+.profile-pic { width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple)); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.menu-toggle { display: none; }
+
+/* قسم التصميم الرئيسي لـ كروت الصور الحقيقية */
+.store-header { text-align: center; padding: 140px 8% 40px 8%; }
+.store-title { font-size: 3rem; font-weight: 700; background: linear-gradient(to left, #ffffff, var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.store-subtitle { color: var(--text-gray); margin-top: 10px; }
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px 8% 80px 8%;
+}
+
+/* تنسيق الكرت الجديد ليحتوي ويحمي أبعاد صورك المرفوعة */
+.product-card-new {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.product-card-new:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+}
+
+.img-wrapper {
+    width: 100%;
+    position: relative;
+    padding-top: 100%; /* لضمان أبعاد مربعة متناسقة ومثالية للصور */
+    background: #000;
+}
+
+.img-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* تجعل الصورة تملأ المربع بالكامل وبشكل متناسق بدون تمطيط */
+}
+
+.product-info {
+    padding: 20px;
+    text-align: center;
+    background: #090c18;
+}
+
+.product-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 10px 0;
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* تنسيق صورة العلبة الذكية بالرئيسية لضمان تجاوبها */
+.main-product-img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(157, 78, 221, 0.3));
+}
+
+/* ======================================================== */
+/* ميديا كويري (Media Queries) */
+/* ======================================================== */
+@media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 80px; right: 0; width: 100%; background: var(--bg-card); padding: 20px; }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+    .products-container { grid-template-columns: 1fr; padding: 10px 5%; }

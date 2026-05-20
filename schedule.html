@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Tech Store - الجدول والتقويم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="schedule-style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-user-astronaut logo-icon"></i>
+            <div class="logo-text">
+                <span class="brand-title">FUTURE TECH</span>
+                <span class="brand-sub">STORE</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="store.html">المتجر</a>
+            <a href="#" class="active">الجدول</a>
+            <a href="support.html">الدعم</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-solid fa-basket-shopping"></i>
+            <div class="profile-pic"><i class="fa-solid fa-user"></i></div>
+            <i class="fa-solid fa-bars menu-toggle" id="menuBtn"></i>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <section class="patient-search-section">
+            <div class="search-box-wrapper">
+                <label for="patientNameInput">الرجاء إدخال اسم المريض لمتابعة حالة الالتزام بالدواء:</label>
+                <div class="input-container">
+                    <input type="text" id="patientNameInput" placeholder="المريض: أحمد أ..." value="أحمد">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            
+            <aside class="dashboard-sidebar">
+                
+                <div class="dash-card compliance-card">
+                    <h3>حالة الالتزام <span class="dynamic-name">أحمد</span></h3>
+                    <div class="progress-box">
+                        <div class="circular-progress">
+                            <span class="progress-value" id="compliancePercent">82%</span>
+                        </div>
+                        <div class="progress-info">
+                            <p>الالتزام بالأدوية</p>
+                            <h4 id="complianceStatus">جيد جداً</h4>
+                            <span>ممتاز، استمر على هذا النمط</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card calendar-card">
+                    <div class="calendar-header">
+                        <i class="fa-solid fa-chevron-right" id="prevMonth"></i>
+                        <h3 id="calendarMonthYear">مايو 2024</h3>
+                        <i class="fa-solid fa-chevron-left" id="nextMonth"></i>
+                    </div>
+                    <div class="calendar-days-vocal">
+                        <div>س</div><div>ح</div><div>ن</div><div>ث</div><div>ر</div><div>خ</div><div>ج</div>
+                    </div>
+                    <div class="calendar-dates-grid" id="calendarGrid">
+                        </div>
+                </div>
+
+                <div class="dash-card timeline-card">
+                    <h3>التسلسل الزمني لتاريخ الجرعات</h3>
+                    <div class="timeline-list" id="timelineContainer">
+                        </div>
+                </div>
+
+            </aside>
+
+            <section class="main-schedule-content">
+                
+                <div class="content-header">
+                    <h2>لوحة الألتزام الدوائي</h2>
+                    <button class="add-dose-btn" id="openModalBtn">
+                        <i class="fa-solid fa-plus"></i> إضافة موعد جديد
+                    </button>
+                </div>
+
+                <div class="days-bar">
+                    <div class="day-tab active" data-day="السبت">السبت</div>
+                    <div class="day-tab" data-day="الأحد">الأحد</div>
+                    <div class="day-tab" data-day="الإثنين">الإثنين</div>
+                    <div class="day-tab" data-day="الثلاثاء">الثلاثاء</div>
+                    <div class="day-tab" data-day="الأربعاء">الأربعاء</div>
+                    <div class="day-tab" data-day="الخميس">الخميس</div>
+                    <div class="day-tab" data-day="الجمعة">الجمعة</div>
+                </div>
+
+                <div class="doses-list" id="dosesContainer">
+                    </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="doseModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>إضافة جرعة جديدة للمريض</h2>
+                <i class="fa-solid fa-xmark close-modal" id="closeModalBtn"></i>
+            </div>
+            <form id="doseForm" class="modal-form">
+                <div class="form-group">
+                    <label>اسم الدواء:</label>
+                    <input type="text" id="medName" placeholder="مثال: حبة فيتامين سي" required>
+                </div>
+                <div class="form-group">
+                    <label>الوقت:</label>
+                    <input type="time" id="medTime" required>
+                </div>
+                <div class="form-group">
+                    <label>اليوم:</label>
+                    <select id="medDay">
+                        <option value="السبت">السبت</option>
+                        <option value="الأحد">الأحد</option>
+                        <option value="الإثنين">الإثنين</option>
+                        <option value="الثلاثاء">الثلاثاء</option>
+                        <option value="الأربعاء">الأربعاء</option>
+                        <option value="الخميس">الخميس</option>
+                        <option value="الجمعة">الجمعة</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-form-btn">حفظ وتحديث اللوحة</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="schedule-script.js"></script>
+</body>
+</html>
