@@ -87,11 +87,12 @@ body {
     box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
 }
 
+
 .img-wrapper {
     width: 100%;
     position: relative;
-    padding-top: 100%; /* لضمان أبعاد مربعة متناسقة ومثالية للصور */
-    background: #000;
+    padding-top: 100%; 
+    background: #111424; /* لون غامق يدمج حواف البوسترات بسلاسة */
 }
 
 .img-wrapper img {
@@ -100,7 +101,8 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* تجعل الصورة تملأ المربع بالكامل وبشكل متناسق بدون تمطيط */
+    object-fit: contain; /* السحر هنا: يحافظ على أبعاد النظارة والعلبة بدون أي تمطيط */
+    background-color: transparent; 
 }
 
 .product-info {
